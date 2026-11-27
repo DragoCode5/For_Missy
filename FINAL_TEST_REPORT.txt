@@ -1,0 +1,52 @@
+LOVE IN PIXELS — REPAIR RELEASE TEST REPORT
+Date: 27 November 2026
+Source: Rebuilt from BETTER_WORK (1).zip / Love_in_Pixels_Enhanced/index.html, with the packaged assets retained.
+
+IMPORTANT SOURCE RECOVERY
+The previous delivered LovePixels_Compressed.zip had lost a substantial section of the main game code. It was not a reliable source to patch. This package restores the original enhanced HTML source and then applies the repair layer.
+
+FIXES APPLIED
+1. Reward image callbacks no longer reference an undefined `t`; they use safe descriptive alt text.
+2. Chapter 3 completion no longer calls the undefined `vanillaFacts` callback.
+3. Chapter 5 is now physically sequenced: archive -> courtyard great doors -> castle interior -> library -> final door. The library/final door cannot be solved from outside, and the archive must be restored before entry.
+4. Chapter 5 interior/exterior and player position are persisted and restored.
+5. All six chapters have chapter-aware, progressive hint tiers (automatic gentle hint plus manual escalation).
+6. Collision is chapter-specific: Chapter 2 garden beds/water, Chapter 3 walls/tables, Chapter 4 river/landscape, Chapter 5 courtyard/interior, Chapter 6 void/platform edges.
+7. Chapter 4 river objects and bridge decorations no longer block the safe crossing; the path is drawn clearly above the water artwork.
+8. Chapter 6 spawn is placed on the central platform, not inside the lantern object; floating-island edges/void are blocked.
+9. Chapter 1 object list is filtered to Town content; overlapping well removed; decorative shop/bench/flowerstand interactions disabled.
+10. Non-functional portals in Chapters 2, 3, 4 and 6 are decorative/non-interactive; the castle entrance/interior exit remain usable.
+11. Chapter 5 archive puzzle enforces First, Third, Second, Fourth with a safe retry.
+12. Chapter completion no longer auto-stacks the keepsake modal over reward screens. A deliberate “Relive chapter keepsake” button is available on the reward card; Memory Book reveals can be replayed.
+13. Reward display is guarded against rendering errors so a bad asset callback cannot break progression.
+14. Chapter 6 Explore action no longer loops back through a self-transition; it enters free exploration with a clear end-of-adventure message.
+15. Save/load/import now preserves current chapter, player position and castle room. A periodic position autosave and before-unload/visibility saves were added.
+16. Companion follower now uses obstacle-aware route planning and waits/repaths instead of teleporting through barriers; it is reset on world transitions.
+17. Town objects, world collision, chapter markers, and companion pathing are tied to current chapter state.
+18. QR library tag was cleaned so its external script is separate; inline fallback text is no longer hidden inside an external-src script element.
+
+STATIC VALIDATION
+- HTML parsed successfully.
+- 88 IDs; no duplicates.
+- 7 inline scripts passed Node syntax checks individually and together.
+- All local asset references checked; none missing.
+- index.html and index.htm are identical.
+- manifest.json valid and icon exists.
+- Archive integrity test passed after packaging.
+
+NOT VERIFIED
+No full interactive browser playthrough was completed. Chromium attempts failed/hung due to environment/browser restrictions. Static validation does not prove button click behavior, quest triggers, collision feel, reward timing, camera permissions, or mobile/touch behavior.
+
+MANUAL TEST CHECKLIST — PLEASE RUN BEFORE GIFTING
+[ ] Start a fresh save; choose each companion (butterfly, fluffy dog, fairy, cat) and confirm the selected one follows.
+[ ] Chapter 1: Adjoa -> glasses -> return -> fountain -> pieces -> picture -> gate; verify hints and marker at every step.
+[ ] Chapter 2: water/flowerbeds block movement; flower pattern matches clue; butterfly trail; key; reward photos; safety tutorial; Continue.
+[ ] Chapter 3: café order, drawer, Mireille conversation; finish reward card and Continue.
+[ ] Chapter 4: walk only on the dry crossing; river/void blocked; constellation, stones and lanterns complete; rewards; Continue.
+[ ] Chapter 5: archive order; enter castle; library colours Pink/Mint/Blue; final door; rewards; Continue. Save/reload while inside and outside.
+[ ] Chapter 6: answer questions, lyric fragments, final star sequence; finale; keepsake; Explore and Exit-to-Menu.
+[ ] Save/reload and import/export at partial chapter progress; ensure position, chapter and companion restore.
+[ ] Check desktop keyboard and touch/mobile controls.
+
+RECOMMENDATION
+This is the repaired source package and passes static checks, but do not treat the above as a completed playtest. The final six-chapter manual walkthrough remains necessary before shipping.

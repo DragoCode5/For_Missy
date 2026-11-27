@@ -1,0 +1,48 @@
+LOVE IN PIXELS — ALL-CHAPTER AUDIT / REPAIR SUMMARY
+
+The repaired release is rebuilt from the original enhanced source, not the previously corrupted compressed build.
+
+Chapter 1 — Little Town
+- Chapter 1 objects are filtered from later-world props.
+- The overlapping well was removed from the town object set.
+- Shop, bench and flowerstand decorative interactions disabled.
+- Hint progression and marker stages cover Adjoa, glasses, return, Gospel/fountain proxy, pieces, assembly and gate.
+
+Chapter 2 — Garden
+- Garden water and flowerbed tiles blocked.
+- Flower puzzle clue and sequence are aligned (Left, Middle, Right).
+- Butterfly trail has clear numbered guidance and safe retries.
+- Reward photo callbacks fixed; reward screens guarded.
+- Chapter completion/Continue flow is preserved.
+
+Chapter 3 — Café
+- Café walls and table tiles are solid; floor remains walkable.
+- Quest guidance stages counter/order, drawer, conversation, completion.
+- Undefined vanillaFacts completion callback removed.
+- Chapter progression is gated to Chapter 3.
+
+Chapter 4 — Bridge
+- Water/river tiles blocked; narrow dry path and vertical bridge route are walkable.
+- River scenery/bridge objects no longer block the safe crossing; safe path overlay drawn above river artwork.
+- Constellation, river stones and lantern sequence hints provided.
+
+Chapter 5 — Castle
+- Main quest requires entering the castle interior.
+- Archive sequence now enforces First, Third, Second, Fourth.
+- Library and final door are only usable from inside and in order.
+- Interior/exterior state and saved position persist.
+- Hint/marker follows archive -> door -> library -> final door.
+
+Chapter 6 — Starry World
+- Void tiles blocked; only central platform and four island areas are walkable.
+- Spawn avoids lantern collision.
+- Question/lyric/star hints.
+- Explore action is a distinct free-roam state; no self-transition loop.
+
+Cross-chapter systems
+- Reward callbacks safe; keepsake reveal is deliberate and replayable.
+- Saves retain chapter/position/room and autosave position periodically.
+- Companion path planning avoids solid terrain and no longer teleports through obstacles.
+- Decorative portals do not pretend to be exits.
+
+Remaining limitation: static/code checks only; interactive desktop/mobile playthrough not completed in this environment. See FINAL_TEST_REPORT.txt for the manual verification checklist.

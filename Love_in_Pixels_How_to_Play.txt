@@ -1,0 +1,45 @@
+LOVE IN PIXELS
+A little guide for your adventure 💗
+
+Welcome, Missy!
+This little game was made with love. Take your time, explore, talk to everyone, and enjoy the surprises. There is no need to rush.
+
+HOW TO MOVE
+• Use the arrow keys on your keyboard (↑ ↓ ← →) to walk around.
+• You can also use W, A, S, D.
+• On a touchscreen, use the on-screen directional buttons.
+• Move close to a person, object, or interesting spot to interact with it.
+
+HOW TO INTERACT
+• Press A or Space on your keyboard when you are close to something you can interact with.
+• On a touchscreen, tap the A button.
+• If dialogue appears, use the interaction button to continue through it.
+
+QUESTS & PUZZLES
+• Check the quest/objective text to see what you are currently working on.
+• Explore the area and speak to the characters. Their dialogue may point you toward the next step.
+• When a puzzle opens, read the instructions carefully.
+• If you are unsure, press the Hint button in the puzzle window. Hints are there to help—use them whenever you want!
+
+REWARDS
+• When a chapter is completed, a reward screen appears.
+• Tap or click a reward button to open it.
+• Some rewards may contain letters, videos, music, photos, or a special surprise.
+• For the Missy.cpp reward, simply open the reward and let it play. It automatically enters “Misswell” and confirms it for you—no typing is needed.
+
+SAVING YOUR ADVENTURE
+• Your progress saves automatically in the browser.
+• To continue later, open the game in the same browser on the same device/profile.
+• Avoid clearing browser data if you want to keep your saved progress.
+
+IF YOU FEEL STUCK
+1. Try talking to nearby characters again.
+2. Look around the area and check nearby objects.
+3. Read the quest/objective carefully.
+4. Use the Hint button inside puzzles.
+5. If something seems confusing, take your time—this game is meant to be gentle and fun.
+
+A LITTLE NOTE
+This is a personal gift. Every little detail was put together hoping it makes you smile. You don't have to play perfectly, find everything quickly, or worry about making mistakes. Just enjoy your adventure. 💗
+
+Made with love, for you.

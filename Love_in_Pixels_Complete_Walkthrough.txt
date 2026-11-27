@@ -1,0 +1,61 @@
+LOVE IN PIXELS — COMPLETE CHAPTER WALKTHROUGH
+A simple step-by-step guide (spoilers included)
+
+
+BEFORE YOU BEGIN
+Start the game and choose New Game (Chapter 1), or Continue/Load if you already have progress.
+Move with the arrow keys or W/A/S/D. Press A or Space (or tap the on-screen A button) near a person or object to interact.
+Follow the golden quest marker and the objective text. The Hint button gives progressively clearer clues. Puzzles can be retried without losing progress.
+Dialogue: press A/Space or tap to advance. If a puzzle or reward window is open, use its Close button when finished.
+
+CHAPTER 1 — THE LITTLE TOWN
+1. Find Mrs. Adjoa near her shop in town and talk to her. She says she has misplaced her glasses, somewhere pretty with flowers.
+2. Search the flowerbeds. The glasses are at the flowerbed beside the lower path (the marked B1 flowerbed). Interact with it to pick them up.
+3. Return to Mrs. Adjoa and talk to her again. She gives you picture piece 2.
+4. Find Gospel (or the selected character filling that role) beside the fountain and talk. He explains that four picture pieces are missing.
+5. Interact with the fountain. Watch the water pattern, then repeat: LEFT → RIGHT → MIDDLE. This earns picture piece 1.
+6. Find the old chest. Read its clue, then set the three dials to PINK → MINT → BLUE (read the house/door colours from the east/right side). Press Open. This earns picture piece 3.
+7. Find the hedge maze. Start at the bottom-left entrance and reach the golden star in the middle. A simple route is UP, UP, RIGHT, RIGHT, UP, RIGHT. If you lose your way, use Restart maze; the maze is safe to retry. This earns picture piece 4.
+8. Return to the fountain character. Choose to assemble the torn picture. Select each piece and place it into the frame with the matching colour. Match all four colours; there is no penalty for mistakes.
+9. In the follow-up melody puzzle, choose PIANO.
+10. You receive the brass key. Go to the flower gate and interact with it. The gate opens and Chapter 1 completes. Follow the completion screen to view the rewards.
+
+CHAPTER 2 — GARDEN OF BEGINNINGS
+1. Find the flower puzzle and interact. Watch the blooms, then repeat LEFT → MIDDLE → RIGHT.
+2. Once the flowers are restored, go to the butterfly trail. Tap Butterfly 1, then Butterfly 2, then Butterfly 3—in that order.
+3. Follow the trail to the golden key hidden among the flowers. Interact with the key spot to finish the chapter.
+4. View the reward photos. Close each photo/reward window to return to the chapter-completion screen, then press Continue to Next Chapter.
+
+CHAPTER 3 — LITTLE CAFÉ
+1. Go to the café counter and interact to start the order puzzle.
+2. Select the order in this sequence: VANILLA ICE CREAM → LAVENDER → CREAM. If you make a mistake, the order resets; try again in that order.
+3. Go to the table and interact. Choose Lift the menu, then Pull the brass tab. This opens the drawer and reveals the vanilla extract.
+4. Return to The Café Hostess / café character and interact. Tap through the short conversation. There is no answer to guess in this conversation.
+5. When the café tasks are done, open the reward from the character if offered, and view the chapter rewards. Close them and press Continue.
+
+CHAPTER 4 — BRIDGE OF STARS
+1. Interact with the bridge and watch the constellation. Repeat the star names in this order: GAMMA → ALPHA → DELTA → BETA.
+2. Go to the river crossing. Step on Stone 1 → Stone 2 → Stone 3. A wrong step resets the sequence; simply try again.
+3. Go to the lights/lantern puzzle. Watch and repeat FIRST → SECOND → THIRD.
+4. Once all three tasks are complete, the bridge chapter finishes and the reward photos appear. Close the photos, then press Continue.
+
+CHAPTER 5 — MEMORY CASTLE
+1. In the courtyard, interact with the Memory Archive. Tap the fragments in this order: FIRST → THIRD → SECOND → FOURTH. If wrong, it restarts with no penalty.
+2. After restoring the archive, find the castle’s great doors and interact to enter the castle interior.
+3. Inside the castle, find the Library. Set the three dials to PINK → MINT → BLUE, then press Open.
+4. Find the final door deeper inside the castle. Interact and choose “A remembered kindness”.
+5. The chapter completes. View the rewards and photos, close them, and press Continue.
+
+CHAPTER 6 — PLACE OF A THOUSAND STARS
+1. Find and interact with the lantern. This starts the question sequence.
+2. For the music/general questions, tap the question button to reveal the answer from the Café Hostess, then tap the acknowledgement button to move on. The game supplies the answer dialogue—no typed answers are needed.
+3. For the lyric-word puzzle, fill the four blanks by tapping the four word/phrase buttons shown. Use each option once; the game accepts them in the order you place them. If uncertain, use the displayed options and try again.
+4. After the questions, the lantern puzzle opens. Light Star 1, Star 2, Star 3, and Star 4. All four must be lit.
+5. The final story and mirror reveal play. Enjoy the ending!
+
+IF YOU GET STUCK / WANT TO CONTINUE LATER
+Use the Hint button beside the quest objective; each press gives a more direct hint.
+Talk to the person or object named by the current objective. The golden marker indicates the target.
+Wrong puzzle attempts are not permanent failures—most puzzles reset and can be retried.
+Progress saves automatically in the same browser on the same device. Avoid clearing browser data. If you return later, use Continue/Load.
+At a chapter-completion card, view any rewards, close the reward windows, and use Continue to Next Chapter to proceed.
