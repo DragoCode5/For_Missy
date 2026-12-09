@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f1e9ff">
 <link rel="manifest" href="manifest.json">
@@ -112,6 +113,43 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 #dp,#ab{touch-action:none}
 @media (max-width:700px){#dp{transform:scale(.88);transform-origin:bottom left}#ab{width:66px;height:66px;right:12px;bottom:16px}#hud{gap:4px;top:2px}#hud button{padding:0 4px}#navToast{top:64px}}
 @media (prefers-reduced-motion:reduce){.app,.game-screen{transition:none!important}}
+
+/* ===== Mobile-first layout system ===== */
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-text-size-adjust:100%}
+.db,#ab,#dp,#hud button,#dlg,#gc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#rot{display:none!important}                       /* portrait is now playable */
+@supports (height:100dvh){body,.app{min-height:100dvh}#game{bottom:auto;height:100dvh}}
+#gw{width:min(100vw,calc(100vh*1.6667))}
+@supports (height:100dvh){#gw{width:min(100vw,calc(100dvh*1.6667))}}
+#dlg{width:auto;transform:none;left:calc(150px + env(safe-area-inset-left,0px));right:calc(96px + env(safe-area-inset-right,0px));bottom:max(6px,env(safe-area-inset-bottom,0px))}
+/* guidance popups never stack on top of each other */
+#gw:has(#questHint[style*="block"]) #navToast{display:none!important}
+
+/* Landscape phones (short screens): compact one-line HUD */
+@media (orientation:landscape) and (max-height:480px){
+ #dlg{font-size:clamp(15px,3.4vh,20px);padding:4px 8px;max-height:38vh;overflow:auto}
+ #hud{flex-wrap:nowrap;gap:3px;font-size:14px}
+ #hud button{font-size:13px;min-height:24px;padding:0 4px;border-width:2px;white-space:nowrap}
+ #hud .ob{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #navToast{top:36px;padding:5px 10px}#navToast p{font-size:15px;margin:2px 0}#navToast .ntkeys{display:none}
+ #chapToast{top:30px}
+}
+
+/* Portrait phones: map on top, toolbar under it, controls at the bottom */
+@media (orientation:portrait){
+ #game{align-items:flex-start;padding-top:env(safe-area-inset-top,0px)}
+ #gw{width:100vw;max-width:100vw}
+ #hud{top:100%;left:0;right:0;padding:6px 8px;gap:6px;flex-wrap:wrap;font-size:18px;pointer-events:auto}
+ #hud #hh{flex:0 0 auto}
+ #hud .ob{flex:1 1 50%;text-align:left;line-height:1.1}
+ #hud button{flex:1 1 52px;min-height:40px;font-size:14px;white-space:nowrap}
+ #dp{transform:scale(1.08);transform-origin:bottom left}
+ #ab{width:84px;height:84px;right:14px;bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+ #dlg{left:10px;right:10px;bottom:calc(160px + env(safe-area-inset-bottom,0px));max-height:26vh;overflow:auto}
+ #navToast{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;bottom:calc(160px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:auto!important;max-width:none!important}
+ #questHint{position:fixed!important;left:10px!important;right:10px!important;bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 60vw + 108px)!important;transform:none!important;width:auto!important;max-width:none!important;max-height:17vh;overflow:auto;font-size:14px!important;line-height:1.35!important;padding:6px 10px!important}
+ #chapToast{top:8px}
+}
 </style>
 </head>
 <body>
@@ -975,6 +1013,7 @@ const LIP_BASE_MAP=MAP.slice(), LIP_BASE_OB=OB.slice();
 const LIP_ART={};
 [['garden','assets/worlds/garden.png'],['cafe','assets/worlds/cafe.png'],['night','assets/worlds/night.png'],['castle','assets/worlds/castle.png'],['castleInterior','assets/worlds/castle-interior.png'],['cosmos','assets/worlds/cosmos.png']].forEach(([theme,src])=>{const im=new Image();im.src=src;im.onload=()=>{im.ready=true};LIP_ART[theme]=im;});
 let lipWorldChapter=1, lipCastleInterior=false, lipApplied=-1, lipDecorSeed=0;
+Object.defineProperty(window,'lipCastleInterior',{get:()=>lipCastleInterior,set:v=>{lipCastleInterior=v},configurable:true});
 const lipWorldStarts={1:{x:104,y:92},2:{x:72,y:240},3:{x:120,y:168},4:{x:88,y:248},5:{x:104,y:184},6:{x:264,y:168}};
 function lipGrid(fill='g') { return Array.from({length:H},(_,y)=>Array.from({length:W},(_,x)=>(x===0||y===0||x===W-1||y===H-1)?'T':fill).join('')) }
 function lipPath(grid,x,y,w,h,code='p'){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(xx>0&&yy>0&&xx<W-1&&yy<H-1)grid[yy]=grid[yy].slice(0,xx)+code+grid[yy].slice(xx+1)}
@@ -1367,6 +1406,7 @@ window.LoveInPixelsWorlds={setChapter:lipSetChapter,getChapter:()=>lipWorldChapt
 })();
 
 </script>
+<script>
 /* Final stability repair layer for Love in Pixels. */
 (function(){
  'use strict';
@@ -1485,8 +1525,8 @@ window.LoveInPixelsWorlds={setChapter:lipSetChapter,getChapter:()=>lipWorldChapt
  // Avoid teleport fallback in companion follower movement.
 })();
 
-</body>
-</html>
+</script>
+
 <script>
 (function(){
  const style=document.createElement('style');style.textContent=`#questHint{position:absolute;left:50%;top:42px;transform:translateX(-50%);z-index:15;max-width:min(92%,500px);background:rgba(35,24,55,.97);border:3px solid #f4a6c0;color:#fff3c4;border-radius:12px;padding:11px 15px;font:15px/1.55 system-ui;box-shadow:0 4px 18px #0009;display:none;text-align:center}#questHint b{display:block;color:#ffd7eb;font-size:13px;margin-bottom:3px}#hintBtn{font-size:12px!important;padding:5px 9px!important;background:#f4a6c0!important;color:#40263d!important;border:2px solid #fff!important;font-weight:800!important}#hintBtn.pulse{animation:hintPulse 1.2s 2}@keyframes hintPulse{50%{filter:brightness(1.35);transform:scale(1.06)}}`;
@@ -1520,6 +1560,7 @@ window.LoveInPixelsWorlds={setChapter:lipSetChapter,getChapter:()=>lipWorldChapt
 <script>
 (function(){const previousAct=window.act;if(typeof previousAct==='function'){window.act=function(o){previousAct(o);if(window.hud)window.hud();}}document.querySelectorAll('#dp button').forEach(b=>b.addEventListener('click',()=>{lastAction=Date.now()}));})();
 </script>
+<script>
 (function(){
 'use strict';
 // Art polish: replace blocky placeholders with readable pixel-art silhouettes.
@@ -1700,6 +1741,26 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
  const oldRender=render;render=function(t){oldRender(t);if(mode==='menu'||LoveInPixelsWorlds.getChapter()!==1)return;for(const gift of gifts){if(collected.includes(gift.id))continue;const o=OB.find(x=>x.id===gift.id);if(!o)continue;const bob=Math.sin(t*5+gift.x)*1.2,X=o.x*16-camX,Y=o.y*16-camY+bob;gx.fillStyle='#fff7cc';gx.fillRect(X+4,Y+6,8,8);gx.fillStyle='#f4a6c0';gx.fillRect(X+6,Y+4,4,12);gx.fillRect(X+4,Y+6,8,4);gx.fillStyle='#fffdf7';gx.fillRect(X+7,Y+7,2,2);gx.fillStyle='#d96b92';gx.fillRect(X+7,Y+11,2,2)}};
  const oldAct=act;act=function(o){if(o?.k==='lipCollectible'){if(collected.includes(o.id))return;const gift=gifts.find(x=>x.id===o.id);if(!gift)return;o.i=0;collected.push(o.id);saveCollected();say([['A little love note','“'+gift.message+'”']]);return}return oldAct(o)};
  setInterval(ensure,400);
+})();
+</script>
+<script>
+/* Mobile touch layer: virtual D-pad you can slide across, zoom guards, audio unlock */
+(function(){
+ const dp=document.getElementById('dp');
+ if(dp&&typeof K!=='undefined'){
+  const active=new Set(),all=['arrowup','arrowdown','arrowleft','arrowright'];
+  const apply=e=>{const r=dp.getBoundingClientRect(),w=r.width/2,h=r.height/2,dx=(e.clientX-(r.left+w))/w,dy=(e.clientY-(r.top+h))/h,dz=.3;
+   K.arrowleft=dx<-dz?1:0;K.arrowright=dx>dz?1:0;K.arrowup=dy<-dz?1:0;K.arrowdown=dy>dz?1:0};
+  const clear=e=>{active.delete(e.pointerId);if(!active.size)all.forEach(k=>K[k]=0)};
+  dp.addEventListener('pointerdown',e=>{active.add(e.pointerId);apply(e)});
+  dp.addEventListener('pointermove',e=>{if(active.has(e.pointerId))apply(e)});
+  dp.addEventListener('pointerup',clear);dp.addEventListener('pointercancel',clear);
+  addEventListener('blur',()=>all.forEach(k=>K[k]=0));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)all.forEach(k=>K[k]=0)});
+ }
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+ const unlock=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();c.resume&&c.resume();c.close&&setTimeout(()=>c.close(),50)}}catch(_){}};
+ addEventListener('touchend',unlock,{once:true,passive:true});
 })();
 </script>
 </body>
