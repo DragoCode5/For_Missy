@@ -150,6 +150,33 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch
  #questHint{position:fixed!important;left:10px!important;right:10px!important;bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 60vw + 108px)!important;transform:none!important;width:auto!important;max-width:none!important;max-height:17vh;overflow:auto;font-size:14px!important;line-height:1.35!important;padding:6px 10px!important}
  #chapToast{top:8px}
 }
+
+/* Orientation chooser */
+#oriPick{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(29,23,48,.92)}
+#oriPick.open{display:flex}
+#oriPick .box{width:min(92vw,420px);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-height:92dvh;overflow:auto}
+#oriPick h2{font:13px/1.6 'Press Start 2P',sans-serif,monospace;margin:0}
+#oriPick p{margin:0;line-height:1.2}
+#oriPick .opts{display:flex;gap:12px;width:100%;justify-content:center;flex-wrap:wrap}
+#oriPick .opt{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;background:var(--lav);border:4px solid var(--line);box-shadow:4px 4px 0 var(--line);font:inherit;position:relative}
+#oriPick .opt:active{transform:translate(4px,4px);box-shadow:none}
+#oriPick .opt.rec{background:var(--pink)}
+#oriPick .opt b{font:11px 'Press Start 2P',sans-serif,monospace}
+#oriPick .opt .ph{border:3px solid var(--line);background:var(--panel);display:block}
+#oriPick .opt .ph.p{width:26px;height:44px}#oriPick .opt .ph.l{width:48px;height:28px}
+#oriPick .tagrec{background:var(--mint);color:#3b2a5a;border:3px solid var(--line);padding:0 6px;font-size:18px}
+#oriPick .note{color:var(--soft);font-size:19px}
+@media (max-height:480px){#oriPick .box{padding:8px 12px;gap:6px;width:min(94vw,560px)}#oriPick h2{font-size:11px}#oriPick p,#oriPick .note{font-size:16px}#oriPick .opts{flex-wrap:nowrap;gap:8px}#oriPick .opt{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:6px;gap:6px}#oriPick .opt .ph.l{width:34px;height:20px}#oriPick .opt .ph.p{width:20px;height:32px}#oriPick .tagrec{font-size:14px}}
+
+/* Guidance popups never cover puzzles or menus */
+body.ovl #questHint,body.ovl #navToast{display:none!important}
+#questHint{cursor:pointer}
+@media (orientation:portrait){
+ #questHint{max-height:12vh!important;font-size:13px!important;padding:4px 8px!important;line-height:1.25!important;top:calc(env(safe-area-inset-top,0px) + 60vw + 104px)!important;box-shadow:none!important;opacity:.96}
+ #questHint br{display:none}
+ #questHint *{margin:0!important}
+ #questHint::after{content:"tap to hide";display:block;text-align:right;font:11px sans-serif;opacity:.65;margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -1761,6 +1788,69 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
  const unlock=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C();c.resume&&c.resume();c.close&&setTimeout(()=>c.close(),50)}}catch(_){}};
  addEventListener('touchend',unlock,{once:true,passive:true});
+})();
+</script>
+<script>
+/* Orientation chooser: asked once per visit before the game starts; Landscape is recommended */
+(function(){
+ const KEY='lip_orient',SS='lip_orient_asked';
+ const ov=document.createElement('div');ov.id='oriPick';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ document.body.appendChild(ov);
+ const isPortrait=()=>matchMedia('(orientation:portrait)').matches;
+ let pendingBtn=null,mql=null,onChange=null;
+ const saved=()=>{try{return localStorage.getItem(KEY)}catch(_){return null}};
+ const asked=()=>{try{return sessionStorage.getItem(SS)==='1'}catch(_){return false}};
+ function close(){ov.classList.remove('open');if(mql&&onChange){mql.removeEventListener('change',onChange);mql=onChange=null}}
+ function proceed(choice){
+  try{localStorage.setItem(KEY,choice);sessionStorage.setItem(SS,'1')}catch(_){}
+  close();
+  if(choice==='landscape'){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
+  const b=pendingBtn;pendingBtn=null;if(b){b.dataset.oriOk='1';b.click();delete b.dataset.oriOk}
+ }
+ function showRotate(){
+  ov.innerHTML='<div class="box"><h2>Turn your phone sideways</h2><p>Rotate your phone to landscape for the best view.</p><p class="note">Rotation lock on? Switch it off in your phone\u2019s quick settings.</p><button class="sm" id="oriGo" style="font-size:18px;padding:8px 14px">Play in portrait anyway</button></div>';
+  ov.querySelector('#oriGo').onclick=()=>proceed('portrait');
+  mql=matchMedia('(orientation:landscape)');
+  onChange=e=>{if(e.matches)proceed('landscape')};
+  mql.addEventListener('change',onChange);
+ }
+ function showChoice(){
+  const pref=saved();
+  ov.innerHTML='<div class="box"><h2>How do you want to play?</h2><p class="note">You can change this any time by rotating your phone.</p><div class="opts">'+
+   '<button class="opt rec" id="oriL" aria-label="Landscape, recommended"><span class="ph l"></span><b>Landscape</b><span class="tagrec">\u2605 Works better</span></button>'+
+   '<button class="opt" id="oriP" aria-label="Portrait"><span class="ph p"></span><b>Portrait</b></button></div>'+
+   '<p>Landscape gives you a bigger map and more room for the controls.'+(pref==='portrait'?' (You chose portrait last time.)':'')+'</p></div>';
+  ov.querySelector('#oriL').onclick=()=>{if(isPortrait()){ov.classList.add('open');showRotate();try{localStorage.setItem(KEY,'landscape')}catch(_){}}else proceed('landscape')};
+  ov.querySelector('#oriP').onclick=()=>proceed('portrait');
+  ov.classList.add('open');ov.querySelector('#oriL').focus();
+ }
+ ['mAdv','mNew','mLoad'].forEach(id=>{
+  const b=document.getElementById(id);if(!b)return;
+  b.addEventListener('click',e=>{
+   if(b.dataset.oriOk||asked())return;
+   // only ask on touch / small screens
+   if(!(matchMedia('(pointer:coarse)').matches||innerWidth<=900))return;
+   e.preventDefault();e.stopImmediatePropagation();pendingBtn=b;showChoice();
+  },true);
+ });
+})();
+</script>
+<script>
+/* Keep hints out of the way: hide while puzzles/menus are open, tap a hint to dismiss it */
+(function(){
+ const open=()=>{
+  const g=id=>document.getElementById(id);
+  const vis=id=>{const e=g(id);return !!e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none'};
+  return vis('pz')||vis('end')||vis('settings')||vis('credits')||
+   ['inv','jrn','letters'].some(id=>{const e=g(id);return e&&e.classList.contains('show')})||
+   (()=>{const b=g('lipBook');return !!b&&getComputedStyle(b).display!=='none'})()||
+   (()=>{const m=g('lipRewardModal');return !!m&&m.classList.contains('open')})();
+ };
+ let q=0;const upd=()=>{q=0;document.body.classList.toggle('ovl',open())};
+ const sched=()=>{if(!q)q=requestAnimationFrame(upd)};
+ new MutationObserver(sched).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
+ upd();
+ document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#questHint');if(h){h.style.display='none';clearTimeout(window._questHintHide)}},true);
 })();
 </script>
 </body>
