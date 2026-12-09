@@ -1968,5 +1968,25 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
   }
 })();
 </script>
+<script>
+/* Explicit, accessible close control for every quest-hint panel. */
+(function(){
+ const style=document.createElement('style');
+ style.textContent=`#questHint{padding-right:42px!important}#questHint .hint-close{position:absolute;top:5px;right:6px;z-index:3;min-width:30px;min-height:30px;padding:2px 7px;border:1px solid #fff;border-radius:8px;background:#f4a6c0;color:#40263d;font:700 19px/1 system-ui;cursor:pointer;touch-action:manipulation}#questHint .hint-close:focus-visible{outline:3px solid #fff;outline-offset:2px}#questHint::after{content:none!important}`;
+ document.head.appendChild(style);
+ const box=document.getElementById('questHint');
+ if(!box)return;
+ const addClose=()=>{
+   if(box.querySelector('.hint-close'))return;
+   const close=document.createElement('button');
+   close.type='button';close.className='hint-close';close.textContent='×';
+   close.setAttribute('aria-label','Close hint');close.title='Close hint';
+   close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.style.display='none';clearTimeout(window._questHintHide)});
+   box.appendChild(close);
+ };
+ addClose();
+ new MutationObserver(addClose).observe(box,{childList:true});
+})();
+</script>
 </body>
 </html>
