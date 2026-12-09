@@ -49,8 +49,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 :focus-visible{outline:4px solid var(--pink);outline-offset:2px}
 @media (max-height:480px){.app{padding:6px 12px}h1,.sub{display:none}#big{height:150px;width:100px}.stage{width:190px}.floor{margin-top:-10px}body{font-size:20px}.th canvas{width:28px;height:42px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-#game{position:fixed;inset:0;z-index:5;background:#2a2342;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;touch-action:none}
-#gw{position:relative;width:min(100vw,calc(100vh*1.6667));aspect-ratio:320/192}
+#game{position:fixed;inset:0;z-index:5;background:#2a2342;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none;touch-action:none;height:100vh;height:100dvh}
+#gw{position:relative;width:min(100vw,calc(100vh*1.6667));width:min(calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.6667));aspect-ratio:320/192;flex:none}
 #gc{width:100%;height:100%;display:block;image-rendering:pixelated}
 #hud{position:absolute;top:4px;left:6px;right:6px;display:flex;gap:8px;align-items:center;color:#fff;text-shadow:2px 2px 0 #3b2a5a;font-size:20px;pointer-events:none}
 #hud .ob{flex:1;text-align:center;line-height:1}
@@ -85,7 +85,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .dg{display:flex;flex-direction:column;align-items:center;gap:2px}
 .dg span{font:18px 'Press Start 2P',sans-serif,monospace}
 #rot{position:fixed;inset:0;z-index:20;background:#2a2342;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:26px}
-@media (orientation:portrait){#rot{display:flex}}
+/* Portrait phones can play too; the old rotate overlay covered the entire app. */
+#rot{display:none!important}
 
 /* New screens: Inventory, Journal, Letter sheet */
 #inv,#jrn,#letter,#letters{display:none;position:fixed;inset:0;z-index:7;align-items:center;justify-content:center;padding:12px}

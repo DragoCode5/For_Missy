@@ -305,7 +305,7 @@ const CHARS=[
  {id:'gospel',name:'Gospel',role:'Little Adventurer',age:'Age: 10',blurb:'Excited, impatient, full of questions. A little scared but brave.',perk:'Idea: squeezes through small gaps',skin:'#f0cfa8',hair:'#2d2b2b',top:'#bfe0f5',bottom:'#6b94d1',shoe:'#ffffff',tuft:1,torso:5,leg:5},
  {id:'owusu',name:'Officer Owusu-Brown',role:'Soldier',age:'Adult',blurb:'Strong and disciplined. Short sentences. Treats every puzzle as a mission.',perk:'Idea: hints cost nothing extra',skin:'#452d22',hair:'#1c1224',top:'#5f7a5a',bottom:'#35527f',shoe:'#2b2b2b',cap:'#3d4a3a',medal:1,wide:1,torso:7,leg:8},
  {id:'kobby',name:'Kobby',role:'Young Man',age:'Age: 20',blurb:'Calm and reserved. Speaks little, thinks first, dry humour.',perk:'Idea: walks faster',skin:'#5c4a3a',hair:'#2d2b2b',top:'#ffffff',bottom:'#4a6fa5',long:1,shoe:'#f1e8ff',tuft:1,torso:6,leg:7},
- {id:'prince',name:'Prince',role:'Teen Explorer',age:'Age: 16',blurb:'Confident and a bit dramatic, but secretly earnest. Wants to be taken seriously.',perk:'Idea: tries risky shortcuts',skin:'#6b4a38',hair:'#1c1224',top:'#4caf7d',bottom:'#3f5f94',shoe:'#ffffff',grad:1,shirt:['ST.','JOHN’S'],tuft:1,torso:6,leg:7},
+ {id:'prince',name:'Prince',role:'Teen Explorer',age:'Age: 16',blurb:'Confident, charming, and a little dramatic, he brings big energy and a playful spark to every adventure.',perk:'Idea: tries risky shortcuts',skin:'#6b4a38',hair:'#1c1224',top:'#4caf7d',bottom:'#3f5f94',shoe:'#ffffff',grad:1,shirt:['ST.','JOHN’S'],tuft:1,torso:6,leg:7},
  {id:'angel',name:'Angel',role:'Young Explorer',age:'Age: 12',blurb:'Fearless, imaginative, a little careless. Collects tiny treasures.',perk:'Idea: finds things in the background',skin:'#5a3c40',hair:'#1c1224',top:'#fde2f0',bottom:'#5a3c40',shoe:'#ffffff',skirt:'#bfe8d2',tuft:1,torso:5,leg:6},
  {id:'scolded',name:'The boy who got scolded',role:'Teen Explorer',age:'Age: 15',blurb:'Defensive but sorry. Hesitant, awkward, quick to joke his way out.',perk:'Idea: gets hints sooner',skin:'#7a5a3c',hair:'#2d2b2b',top:'#a8d8c8',bottom:'#5578b0',shoe:'#f1e8ff',kerc:'#d96b6b',tuft:1,torso:6,leg:7},
  {id:'mrsbrown',name:'Mrs. Brown',role:'Community Elder',age:'Adult',blurb:'Gentle and wise. The quiet heart of the town, always ready to listen.',perk:'Idea: always ready to listen',skin:'#e8c9a8',hair:'#2d2b2b',top:'#d9b6e8',bottom:'#e8c9a8',shoe:'#8a6a5a',skirt:'#f2d8b0',afro:1,torso:6,leg:6}
@@ -1138,7 +1138,7 @@ function lipWorld(ch){
 function lipSetWorld(force=false){const w=lipWorld(lipWorldChapter), key=lipWorldChapter===5?(lipCastleInterior?'5i':'5e'):String(lipWorldChapter);if(!force&&lipApplied===key)return;
  MAP.splice(0,MAP.length,...w.map);OB.splice(0,OB.length,...w.objects);lipApplied=key;window.LIP_THEME=w.theme;
 }
-function lipSetChapter(n,teleport=true){lipWorldChapter=1;lipCastleInterior=false;lipApplied=-1;lipSetWorld(true);if(teleport&&P){const s=lipWorldStarts[lipWorldChapter];P.x=s.x;P.y=s.y;P.vx=P.vy=0;updCam();}hud();}
+function lipSetChapter(n,teleport=true){lipWorldChapter=Math.max(1,Math.min(6,Number(n)||1));lipCastleInterior=false;lipApplied=-1;lipSetWorld(true);if(teleport&&P){const s=lipWorldStarts[lipWorldChapter];P.x=s.x;P.y=s.y;P.vx=P.vy=0;updCam();}hud();}
 // Swap world arrays at the start of each simulation/render cycle; retain Chapter 1 intact.
 const lipOriginalLoop=loop;
 loop=function(n){if(window.gameOn){lipSetWorld();}lipOriginalLoop(n)};
@@ -1323,7 +1323,7 @@ window.LoveInPixelsWorlds={setChapter:lipSetChapter,getChapter:()=>lipWorldChapt
  function showBook(){const c=$('lipBookContent');c.innerHTML='';const earned=memories.filter(m=>F[m.flag]);const nnotes=Object.values(noteData).filter(n=>F[n.flag]);const heading=document.createElement('p');heading.className='lipBookIntro';heading.textContent='This book keeps the lovely moments safe. Nothing is missable forever—take your time, and enjoy the memories you find.';c.appendChild(heading);
   memories.forEach((m,i)=>{const card=document.createElement('article');card.className='lipMemoryCard '+(F[m.flag]?'earned':'locked');const title=document.createElement('h3');title.textContent=(F[m.flag]?'♥ ':'🔒 ')+m.title;const body=document.createElement('p');body.textContent=F[m.flag]?m.desc:'This page will open as your adventure reaches this world. No rush.';card.append(title,body);if(F[m.flag]){const q=document.createElement('blockquote');q.textContent='“'+m.quote+'”';card.appendChild(q)}c.appendChild(card)});
   const h=document.createElement('h3');h.textContent='Secret Notes ('+nnotes.length+'/6)';c.appendChild(h);if(!nnotes.length){const p=document.createElement('p');p.textContent='There are little notes tucked away in the worlds. Look for a tiny glowing envelope. They are optional, and you can still finish the story without finding them.';c.appendChild(p)}nnotes.forEach((n,i)=>{const card=document.createElement('article');card.className='lipMemoryCard earned';const title=document.createElement('h3');title.textContent='♥ Secret note '+(Object.keys(noteData).find(k=>noteData[k]===n)||'');const body=document.createElement('p');body.textContent=n.text;card.append(title,body);c.appendChild(card)});
-  const progress=document.createElement('p');progress.className='lipBookIntro';progress.textContent='World memories: '+earned.length+'/6 · Secret notes: '+nnotes.length+'/6';c.appendChild(progress);modal.style.display='flex';mode='book';}
+  const collection=window.LIPCollectibles?.getAll?.()||[];const found=collection.filter(g=>g.collected);const keepsakeHead=document.createElement('h3');keepsakeHead.textContent='Little Love Keepsakes ('+found.length+'/'+collection.length+')';c.appendChild(keepsakeHead);if(!found.length){const p=document.createElement('p');p.textContent='Tiny glowing keepsakes are tucked around the worlds. Walk close and press A (or Space) to open each message. They are optional—there is no rush.';c.appendChild(p)}found.forEach(g=>{const card=document.createElement('article');card.className='lipMemoryCard earned';const title=document.createElement('h3');title.textContent='♥ '+g.title;const body=document.createElement('p');body.textContent=g.message;card.append(title,body);c.appendChild(card)});const progress=document.createElement('p');progress.className='lipBookIntro';progress.textContent='World memories: '+earned.length+'/6 · Secret notes: '+nnotes.length+'/6 · Love keepsakes: '+found.length+'/'+collection.length; c.appendChild(progress);modal.style.display='flex';mode='book';}
  bookBtn.onclick=showBook;$('lipBookClose').onclick=()=>{modal.style.display='none';mode='play'};
  $('lipSnapshot').onclick=()=>{try{const canvas=$('gc');const a=document.createElement('a');a.download='love-in-pixels-memory-'+chapter+'.png';a.href=canvas.toDataURL('image/png');a.click();$('lipBookFoot').textContent='Your memory picture was saved to your device. ♥'}catch(e){$('lipBookFoot').textContent='This browser cannot capture the canvas right now. You can still enjoy your scrapbook. ♥'}};
  // Responsive styling.
@@ -1528,7 +1528,7 @@ window.LoveInPixelsWorlds={setChapter:lipSetChapter,getChapter:()=>lipWorldChapt
  const town=new Set(['shop','adjoa','fountain','gospel','h0','h1','h2','chest','bench','maze','b0','b1','b2','gate','kofi','flowerstand','secretjar']);
  function cleanTown(){if(chapter()!==1)return;OB.splice(0,OB.length,...OB.filter(o=>town.has(o.id)||o.id.startsWith('lipNote')));for(const o of OB)if(['shop','bench','flowerstand'].includes(o.id))o.i=0;}
  const worldApi=window.LoveInPixelsWorlds;
- if(worldApi){const prevSet=worldApi.setChapter;worldApi.setChapter=function(n,teleport){n=1;prevSet(1,teleport);cleanTown();if(teleport&&P){if(n===4){P.x=5*TS+8;P.y=9*TS+8;}if(n===6){P.x=16*TS+8;P.y=13*TS+8;}P.vx=P.vy=0;updCam();if(window.LIPFollowerReset)window.LIPFollowerReset(P.x-20,P.y+4)}if(n===5)F.castleInside=0;F.currentChapter=n;save();};}
+ if(worldApi){const prevSet=worldApi.setChapter;worldApi.setChapter=function(n,teleport){n=Math.max(1,Math.min(6,Number(n)||1));const r=prevSet(n,teleport);if(n===5&&F.castleInside){lipCastleInterior=true;lipApplied=-1;lipSetWorld(true);if(teleport&&P){P.x=11*TS+8;P.y=10*TS+8;P.vx=P.vy=0;updCam();}}else if(n===5){F.castleInside=0;}cleanTown();if(teleport&&P){if(n===4){P.x=5*TS+8;P.y=9*TS+8;}if(n===6){P.x=16*TS+8;P.y=13*TS+8;}P.vx=P.vy=0;updCam();if(window.LIPFollowerReset)window.LIPFollowerReset(P.x-20,P.y+4)}F.currentChapter=n;save();return r;};}
 
  // Persist exact chapter/room/position across reload and import.
  const baseSave=window.save;
@@ -1806,25 +1806,56 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
 </script>
 <script>
 (function(){
- const KEY='lip_ch1_collectibles_v1';
+ const KEY='lip_love_collectibles_v2';
  const gifts=[
-  {id:'love1',x:6,y:12,message:'You are doing better than you think. Take one gentle step at a time. 🌼'},
-  {id:'love2',x:11,y:14,message:'You deserve patience from others—and from yourself. 💛'},
-  {id:'love3',x:14,y:11,message:'Your kindness leaves a little light wherever you go. ✨'},
-  {id:'love4',x:18,y:10,message:'It is okay to rest. You do not have to earn a moment of peace. 🤍'},
-  {id:'love5',x:22,y:11,message:'Someone is glad you exist, even on the quiet days. 🌷'},
-  {id:'love6',x:25,y:7,message:'Your smile can make ordinary moments feel special. 💗'},
-  {id:'love7',x:29,y:6,message:'You are loved more than you realise. This little heart is for you. 💖'},
-  {id:'love8',x:13,y:6,message:'Keep going, beautiful. Your story is still unfolding. 🌟'}
+  // The original town keepsakes are preserved.
+  {id:'love1',chapter:1,x:6,y:12,title:'A gentle reminder',message:'You are doing better than you think. Take one gentle step at a time. 🌼'},
+  {id:'love2',chapter:1,x:11,y:14,title:'Be gentle with yourself',message:'You deserve patience from others—and from yourself. 💛'},
+  {id:'love3',chapter:1,x:14,y:11,title:'Your little light',message:'Your kindness leaves a little light wherever you go. ✨'},
+  {id:'love4',chapter:1,x:18,y:10,title:'Rest is allowed',message:'It is okay to rest. You do not have to earn a moment of peace. 🤍'},
+  {id:'love5',chapter:1,x:22,y:11,title:'You matter',message:'Someone is glad you exist, even on the quiet days. 🌷'},
+  {id:'love6',chapter:1,x:25,y:7,title:'A lovely smile',message:'Your smile can make ordinary moments feel special. 💗'},
+  {id:'love7',chapter:1,x:29,y:6,title:'A little heart',message:'You are loved more than you realise. This little heart is for you. 💖'},
+  {id:'love8',chapter:1,x:13,y:6,title:'Your story',message:'Keep going, beautiful. Your story is still unfolding. 🌟'},
+  // Seven additional Chapter 1 letters: comfort, care, empathy, reassurance, and love.
+  {id:'love9',chapter:1,x:3,y:12,title:'When the day feels heavy',message:'If today feels a little too much, you do not have to carry everything at once. Pause, breathe, and take the next small step when you are ready. You deserve gentleness, always. 🤍'},
+  {id:'love10',chapter:1,x:9,y:13,title:'You deserve to be heard',message:'Your thoughts matter. Your feelings matter. You never have to pretend you are okay just to make things easier for everyone else. I hope you always have someone who listens with care. 💗'},
+  {id:'love11',chapter:1,x:15,y:14,title:'A little reminder of your worth',message:'You are worthy of kindness on your best days and on the days when you feel far from your best. Nothing you achieve has to earn you the right to be loved. 🌷'},
+  {id:'love12',chapter:1,x:20,y:15,title:'It is okay to take your time',message:'There is no race you need to win and no perfect version of yourself you need to become. Move at your own pace. I hope life gives you room to grow without rushing. 🌼'},
+  {id:'love13',chapter:1,x:29,y:5,title:'You make a difference',message:'You may not always notice it, but your presence can make a day softer and a room brighter. The little ways you care for people mean more than you know. ✨'},
+  {id:'love14',chapter:1,x:12,y:17,title:'If you ever need a quiet moment',message:'You are allowed to rest, to be quiet, to change your mind, and to begin again. I hope you never feel you must explain every moment when you simply need peace. 🕊️'},
+  {id:'love15',chapter:1,x:4,y:16,title:'A letter, just because',message:'No special occasion is needed to remind you that you are appreciated. I am grateful that you are here, and I hope you feel cared for in a hundred little ways today. I am sending you a warm hug. ❤️'},
+  // Garden: tucked beside the flower paths.
+  {id:'gardenLove1',chapter:2,x:6,y:4,title:'Room to bloom',message:'You do not have to bloom all at once. Growing at your own pace is beautiful, too. 🌷'},
+  {id:'gardenLove2',chapter:2,x:26,y:16,title:'Small beautiful things',message:'I hope little things find their way to make you smile today—a flower, a kind word, or a lovely surprise. 🦋'},
+  // Café: quiet corners between the tables.
+  {id:'cafeLove1',chapter:3,x:12,y:9,title:'A seat saved for you',message:'If we were here together, I would save you the comfiest seat and listen to every little story. ☕'},
+  {id:'cafeLove2',chapter:3,x:26,y:15,title:'Stay a little longer',message:'Some moments do not need to be extraordinary. Good company can make an ordinary afternoon unforgettable. 🍰'},
+  // Night bridge: along the safe, lit path.
+  {id:'nightLove1',chapter:4,x:7,y:9,title:'A light in the dark',message:'Even on the quietest nights, I hope you remember how much warmth you bring into the world. ✨'},
+  {id:'nightLove2',chapter:4,x:23,y:10,title:'You are not alone',message:'When a day feels heavy, take a breath. You deserve kindness, support, and a little peace. 🌙'},
+  // Castle courtyard and its interior each have a keepsake.
+  {id:'castleLove1',chapter:5,theme:'castle',x:5,y:10,title:'The real treasure',message:'The greatest treasure is not hidden in a chest. It is the kindness we give and the memories we make. 💗'},
+  {id:'castleLove2',chapter:5,theme:'castleInterior',x:11,y:10,title:'A place to feel safe',message:'I hope life gives you places where you can laugh freely, rest peacefully, and always be yourself. 🏰'},
+  // Starry world: resting along the central path.
+  {id:'starLove1',chapter:6,x:10,y:9,title:'Keep dreaming',message:'Please never make your dreams smaller just to make them easier to reach. There is so much ahead of you. 🌟'},
+  {id:'starLove2',chapter:6,x:22,y:9,title:'A wish for you',message:'If I could send one wish into the stars for you, it would be for a life filled with gentle days, brave dreams, and genuine happiness. 🌌'}
  ];
  let collected=[];try{collected=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(collected))collected=[]}catch(_){collected=[]}
+ // Migrate the earlier eight-town collectible save without losing anything the player found.
+ try{const old=JSON.parse(localStorage.getItem('lip_ch1_collectibles_v1')||'[]');if(Array.isArray(old)){for(const id of old)if(typeof id==='string'&&!collected.includes(id))collected.push(id)}}catch(_){}
  const saveCollected=()=>{try{localStorage.setItem(KEY,JSON.stringify(collected))}catch(_){}};
- function ensure(){if(!window.LoveInPixelsWorlds||LoveInPixelsWorlds.getChapter()!==1)return;for(const gift of gifts){if(collected.includes(gift.id))continue;if(!OB?.some(o=>o.id===gift.id))OB.push({id:gift.id,k:'lipCollectible',x:gift.x,y:gift.y,w:1,h:1,s:0,i:1,message:gift.message})}}
+ function collectibleToast(message){let el=document.getElementById('lipToast');if(!el){el=document.createElement('div');el.id='lipToast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');const host=document.getElementById('gw')||document.body;host.appendChild(el);el.style.cssText='position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:22;background:#39284f;color:#fff3d6;border:2px solid #f4a6c0;border-radius:10px;padding:8px 12px;font:12px/1.4 system-ui;max-width:88%;display:none;text-align:center;box-shadow:0 3px 14px #0006'}el.textContent=message;el.style.display='block';clearTimeout(window._lipCollectToastTimer);window._lipCollectToastTimer=setTimeout(()=>{el.style.display='none'},4000)}
+ const world=()=>window.LoveInPixelsWorlds;
+ const active=g=>g.chapter===(world()?.getChapter?.()||1)&&(!g.theme||g.theme===world()?.getTheme?.());
+ function ensure(){if(!world())return;for(const gift of gifts){if(!active(gift)||collected.includes(gift.id))continue;if(!OB?.some(o=>o.id===gift.id))OB.push({id:gift.id,k:'lipCollectible',x:gift.x,y:gift.y,w:1,h:1,s:0,i:1,message:gift.message})}}
  ensure();
- const oldSet=LoveInPixelsWorlds.setChapter;LoveInPixelsWorlds.setChapter=function(n,t){const r=oldSet(n,t);ensure();return r};
+ const oldSet=world()?.setChapter;if(oldSet)world().setChapter=function(n,t){const r=oldSet(n,t);ensure();return r};
  const oldStart=start;start=function(){const r=oldStart();ensure();return r};
- const oldRender=render;render=function(t){oldRender(t);if(mode==='menu'||LoveInPixelsWorlds.getChapter()!==1)return;for(const gift of gifts){if(collected.includes(gift.id))continue;const o=OB.find(x=>x.id===gift.id);if(!o)continue;const bob=Math.sin(t*5+gift.x)*1.2,X=o.x*16-camX,Y=o.y*16-camY+bob;gx.fillStyle='#fff7cc';gx.fillRect(X+4,Y+6,8,8);gx.fillStyle='#f4a6c0';gx.fillRect(X+6,Y+4,4,12);gx.fillRect(X+4,Y+6,8,4);gx.fillStyle='#fffdf7';gx.fillRect(X+7,Y+7,2,2);gx.fillStyle='#d96b92';gx.fillRect(X+7,Y+11,2,2)}};
- const oldAct=act;act=function(o){if(o?.k==='lipCollectible'){if(collected.includes(o.id))return;const gift=gifts.find(x=>x.id===o.id);if(!gift)return;o.i=0;collected.push(o.id);saveCollected();say([['A little love note','“'+gift.message+'”']]);return}return oldAct(o)};
+ function drawGift(o,t,g){const bob=Math.sin(t*5+g.x+g.y)*1.2,X=Math.round(o.x*16-camX),Y=Math.round(o.y*16-camY+bob);const night=g.chapter===4||g.chapter===6;gx.fillStyle=night?'#fff4b0':'#fff7cc';gx.fillRect(X+3,Y+5,10,9);gx.fillStyle=g.chapter===2?'#e98bb7':g.chapter===3?'#d99a61':g.chapter===4?'#9fb7ff':g.chapter===5?'#d9b5f4':g.chapter===6?'#ffe07a':'#f4a6c0';gx.fillRect(X+5,Y+4,6,9);gx.fillRect(X+4,Y+6,8,4);gx.fillStyle='#fffdf7';gx.fillRect(X+7,Y+6,2,2);gx.fillStyle='#d96b92';gx.fillRect(X+7,Y+11,2,2);if(Math.floor(t/250)%2===0){gx.fillStyle='#fff3a8';gx.fillRect(X+2,Y+2,2,2);gx.fillRect(X+12,Y+3,2,2)}}
+ const oldRender=render;render=function(t){oldRender(t);if(mode==='menu')return;const ch=world()?.getChapter?.()||1,theme=world()?.getTheme?.();for(const gift of gifts){if(gift.chapter!==ch||(gift.theme&&gift.theme!==theme)||collected.includes(gift.id))continue;const o=OB.find(x=>x.id===gift.id);if(o)drawGift(o,t,gift)}};
+ const oldAct=act;act=function(o){if(o?.k==='lipCollectible'){if(collected.includes(o.id))return;const gift=gifts.find(x=>x.id===o.id);if(!gift)return;o.i=0;collected.push(o.id);saveCollected();const count=collected.filter(id=>gifts.some(g=>g.id===id)).length;collectibleToast('A little love keepsake found ♥  '+count+'/'+gifts.length);say([['A little love note — '+gift.title,'“'+gift.message+'”']]);return}return oldAct(o)};
+ window.LIPCollectibles={getAll:()=>gifts.map(g=>({...g,collected:collected.includes(g.id)})),getFound:()=>gifts.filter(g=>collected.includes(g.id)),count:()=>collected.filter(id=>gifts.some(g=>g.id===id)).length,total:()=>gifts.length};
  setInterval(ensure,400);
 })();
 </script>
@@ -1859,7 +1890,7 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
 })();
 </script>
 <script>
-/* Keep hints out of the way: hide while puzzles/menus are open, tap a hint to dismiss it */
+/* Keep hints out of the way while puzzles/menus are open. Hints are dismissed with their Close button. */
 (function(){
  const open=()=>{
   const g=id=>document.getElementById(id);
@@ -1873,7 +1904,6 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
  const sched=()=>{if(!q)q=requestAnimationFrame(upd)};
  new MutationObserver(sched).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
  upd();
- document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#questHint');if(h){h.style.display='none';clearTimeout(window._questHintHide)}},true);
 })();
 </script>
 <script>
@@ -1969,22 +1999,23 @@ const oldHintButton=document.getElementById('hintBtn');if(oldHintButton){oldHint
 })();
 </script>
 <script>
-/* Explicit, accessible close control for every quest-hint panel. */
+/* Explicit, accessible Close button for every quest-hint panel. */
 (function(){
  const style=document.createElement('style');
- style.textContent=`#questHint{padding-right:42px!important}#questHint .hint-close{position:absolute;top:5px;right:6px;z-index:3;min-width:30px;min-height:30px;padding:2px 7px;border:1px solid #fff;border-radius:8px;background:#f4a6c0;color:#40263d;font:700 19px/1 system-ui;cursor:pointer;touch-action:manipulation}#questHint .hint-close:focus-visible{outline:3px solid #fff;outline-offset:2px}#questHint::after{content:none!important}`;
+ style.textContent=`#questHint{padding-right:58px!important;cursor:default!important}#questHint .hint-close{position:absolute;top:5px;right:6px;z-index:20;min-width:54px;min-height:30px;padding:4px 7px;border:1px solid #fff;border-radius:8px;background:#f4a6c0;color:#40263d;font:700 12px/1 system-ui;cursor:pointer;touch-action:manipulation}#questHint .hint-close:focus-visible{outline:3px solid #fff;outline-offset:2px}#questHint::after{content:none!important}`;
  document.head.appendChild(style);
  const box=document.getElementById('questHint');
  if(!box)return;
  const addClose=()=>{
    if(box.querySelector('.hint-close'))return;
    const close=document.createElement('button');
-   close.type='button';close.className='hint-close';close.textContent='×';
-   close.setAttribute('aria-label','Close hint');close.title='Close hint';
+   close.type='button';close.className='hint-close';close.textContent='Close ×';
+   close.setAttribute('aria-label','Close hint');close.title='Close this hint';
    close.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.style.display='none';clearTimeout(window._questHintHide)});
    box.appendChild(close);
  };
  addClose();
+ /* Hint text is refreshed with innerHTML; restore the button after each refresh. */
  new MutationObserver(addClose).observe(box,{childList:true});
 })();
 </script>
